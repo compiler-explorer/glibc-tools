@@ -7,8 +7,13 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   build-x86_64:
+    permissions:
+      contents: write  # to attach build outputs to the release
     runs-on: ubuntu-22.04
 
     steps:
@@ -41,6 +46,8 @@ jobs:
             glibc-tools-x86_64.tar.xz
 
   build-arm64:
+    permissions:
+      contents: write  # to attach build outputs to the release
     runs-on: [ 'self-hosted', 'ce', 'linux', 'arm64' ]
     needs: [build-x86_64]
 
